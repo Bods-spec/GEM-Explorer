@@ -2,7 +2,7 @@
 const { Router } = require('express');
 const { getSupabase } = require('../config/db');
 const router = Router();
-const COLUMNS = 'id,title_en,title_ar,era,section_id,description_en,description_ar,image_url,source_url';
+const COLUMNS = 'id,title_en,title_ar,era,section_id,description_en,description_ar,image_url,image_credit,source_url';
 
 function dbOr503(res) {
   const db = getSupabase();
@@ -16,10 +16,17 @@ router.get('/', async (req, res, next) => {
     if (!db) return;
     const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 20));
     const page = Math.min(10000, Math.max(1, parseInt(req.query.page, 10) || 1));
-    // Never interpolate arbitrary client text into PostgREST logical filter syntax.
+    
     const q = String(req.query.q || '').slice(0, 80).replace(/[^\p{L}\p{N}\s-]/gu, ' ').trim();
+    const era = String(req.query.era || '').slice(0, 60).trim();
+    const sectionId = /^[1-9]\d*$/.test(String(req.query.section_id || '')) ? parseInt(req.query.section_id, 10) : null;
+
     let query = db.from('artifacts').select(COLUMNS).eq('is_published', true);
+    
     if (q) query = query.or(`title_en.ilike.%${q}%,title_ar.ilike.%${q}%`);
+    if (era) query = query.eq('era', era);
+    if (sectionId) query = query.eq('section_id', sectionId);
+
     const { data, error } = await query.order('id', { ascending: false }).range((page - 1) * limit, page * limit - 1);
     if (error) { console.error('Supabase artifacts error:', error.code || error.message); return res.status(502).json({ error: 'DATABASE_QUERY_FAILED' }); }
     res.json({ data: data || [], page, limit });
@@ -37,4 +44,5 @@ router.get('/:id', async (req, res, next) => {
     res.json({ data });
   } catch (err) { next(err); }
 });
+
 module.exports = router;
