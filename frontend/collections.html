@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111719" />
+  <title>Artifact Collections | GEM Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/collections.css" />
+  <script defer src="js/collections.js"></script>
+</head>
+<body class="collections-page">
+  <header class="site-header is-sticky" id="site-header">
+    <a href="index.html" class="brand" aria-label="GEM Explorer home">
+      <img src="assets/brand-mark.svg" alt="" width="40" height="40" />
+      <span class="brand__copy"><strong>GEM<span class="brand__dot">.</span></strong><small>EXPLORER</small></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation" id="main-nav">
+      <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
+      <a href="collections.html" class="nav-link is-current" data-i18n="navCollection">Collections</a>
+      <a href="ai.html" class="nav-link" data-i18n="aiGuide">✦ AI Guide</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">عربي</button>
+    </div>
+  </header>
+
+  <main id="main" class="enc-main">
+    <section class="enc-hero">
+      <div class="shell">
+        <p class="eyebrow"><span>GEM ENCYCLOPEDIA</span><span data-i18n="eyebrow">VERIFIED MUSEUM ARCHIVE</span></p>
+        <h1 class="section-heading section-heading--light">
+          <span data-i18n="headingA">Explore the</span> <em data-i18n="headingB">Collections.</em>
+        </h1>
+        <p class="enc-lead" data-i18n="lead">Search and filter verified ancient Egyptian treasures across museum galleries and historical eras.</p>
+      </div>
+    </section>
+
+    <section class="enc-controls-wrap">
+      <div class="shell">
+        <form class="enc-controls" id="filter-form" role="search">
+          <div class="enc-field enc-field--search">
+            <label for="search-input" data-i18n="searchLabel">Search by artifact name</label>
+            <input type="search" id="search-input" placeholder="e.g., Tutankhamun, Ramesses, توت عنخ آمون..." autocomplete="off" />
+          </div>
+
+          <div class="enc-field">
+            <label for="era-select" data-i18n="eraLabel">Historical Era</label>
+            <select id="era-select">
+              <option value="" data-i18n="allEras">All Eras</option>
+              <option value="Old Kingdom">Old Kingdom (الدولة القديمة)</option>
+              <option value="Middle Kingdom">Middle Kingdom (الدولة الوسطى)</option>
+              <option value="New Kingdom">New Kingdom (الدولة الحديثة)</option>
+              <option value="Ptolemaic Period">Ptolemaic Period (العصر البطلمي)</option>
+            </select>
+          </div>
+
+          <div class="enc-field">
+            <label for="section-select" data-i18n="sectionLabel">Museum Section</label>
+            <select id="section-select">
+              <option value="" data-i18n="allSections">All Sections</option>
+            </select>
+          </div>
+
+          <button type="button" class="enc-reset-btn" id="reset-filters" data-i18n="resetBtn">Reset</button>
+        </form>
+
+        <div class="enc-status-bar">
+          <span id="results-count"></span>
+        </div>
+
+        <!-- UI States -->
+        <div id="state-loading" class="enc-state" hidden>
+          <div class="enc-spinner" aria-hidden="true"></div>
+          <p data-i18n="loadingMsg">Loading verified artifacts from the museum archive...</p>
+        </div>
+
+        <div id="state-error" class="enc-state enc-state--error" hidden>
+          <p id="error-message" data-i18n="errorMsg">Could not connect to the museum server. Please check that the backend is running.</p>
+          <button type="button" class="btn btn--gold" id="retry-btn" data-i18n="retryBtn">Try Again</button>
+        </div>
+
+        <div id="state-empty" class="enc-state" hidden>
+          <p data-i18n="emptyMsg">No artifacts matched your search or filter criteria.</p>
+          <button type="button" class="enc-reset-btn" id="empty-reset-btn" data-i18n="clearFilters">Clear Filters</button>
+        </div>
+
+        <!-- Artifacts Grid -->
+        <div class="enc-grid" id="artifacts-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__bottom">
+      <span>© 2026 GEM EXPLORER · STUDENT PROJECT</span>
+      <a href="index.html">Back to Home</a>
+    </div>
+  </footer>
+</body>
+</html>

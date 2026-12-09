@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111719" />
+  <title>Artifact Details | GEM Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/collections.css" />
+  <script defer src="js/artifact.js"></script>
+</head>
+<body class="artifact-detail-page">
+  <header class="site-header is-sticky">
+    <a href="index.html" class="brand" aria-label="GEM Explorer home">
+      <img src="assets/brand-mark.svg" alt="" width="40" height="40" />
+      <span class="brand__copy"><strong>GEM<span class="brand__dot">.</span></strong><small>EXPLORER</small></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
+      <a href="collections.html" class="nav-link is-current" data-i18n="navCollection">Collections</a>
+      <a href="ai.html" class="nav-link" data-i18n="aiGuide">✦ AI Guide</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">عربي</button>
+    </div>
+  </header>
+
+  <main id="main" class="detail-main">
+    <div class="shell">
+      <a href="collections.html" class="detail-back-link">
+        <span aria-hidden="true">←</span> <span data-i18n="backToCollections">Back to Collections</span>
+      </a>
+
+      <div id="detail-loading" class="enc-state">
+        <div class="enc-spinner" aria-hidden="true"></div>
+        <p data-i18n="loadingArtifact">Loading artifact record...</p>
+      </div>
+
+      <div id="detail-not-found" class="enc-state enc-state--error" hidden>
+        <h1 data-i18n="notFoundTitle">Artifact Not Found</h1>
+        <p data-i18n="notFoundDesc">The requested artifact ID does not exist or has not been published yet.</p>
+        <a href="collections.html" class="btn btn--gold" data-i18n="browseAll">Browse All Artifacts</a>
+      </div>
+
+      <article class="detail-card" id="detail-content" hidden>
+        <div class="detail-card__media">
+          <img id="art-image" src="" alt="" />
+          <p class="detail-card__credit" id="art-credit"></p>
+        </div>
+
+        <div class="detail-card__body">
+          <div class="detail-tags">
+            <span class="detail-tag" id="art-era"></span>
+            <span class="detail-tag detail-tag--section" id="art-section"></span>
+          </div>
+
+          <h1 class="detail-title" id="art-title"></h1>
+          <h2 class="detail-subtitle" id="art-subtitle"></h2>
+
+          <div class="detail-description">
+            <p id="art-desc-primary"></p>
+            <p id="art-desc-secondary" class="detail-description--alt"></p>
+          </div>
+
+          <div class="detail-meta-box">
+            <span class="detail-meta-label" data-i18n="sourceLabel">Verified Historical Source</span>
+            <a id="art-source" href="#" target="_blank" rel="noopener noreferrer" class="detail-source-link">
+              <span data-i18n="viewSource">View Official Source Reference</span> <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__bottom">
+      <span>© 2026 GEM EXPLORER · STUDENT PROJECT</span>
+      <a href="collections.html">Collections</a>
+    </div>
+  </footer>
+</body>
+</html>
