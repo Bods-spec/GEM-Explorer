@@ -1,0 +1,215 @@
+
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111719">
+    <title>My Profile | GEM Explorer</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body class="profile-page">
+
+    <header class="site-header" id="site-header">
+        <a href="index.html" class="brand" aria-label="GEM Explorer home">
+            <img src="assets/brand-mark.svg" alt="" width="40" height="40">
+            <span class="brand__copy">
+                <strong>GEM<span class="brand__dot">.</span></strong>
+                <small>EXPLORER</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation" id="main-nav">
+            <a href="index.html#home" class="nav-link">Home</a>
+            <a href="index.html#discover" class="nav-link">The Museum</a>
+            <a href="index.html#collection" class="nav-link">Collection</a>
+            <a href="index.html#journey" class="nav-link">Experience</a>
+            <a href="index.html#visit" class="nav-link">Plan a Visit</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="ai.html" class="ai-nav-link">✦ AI Guide</a>
+            <a href="index.html" class="lang-toggle">عربي</a>
+            <a class="header-cta" href="index.html#collection">
+                <span>Explore now</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+
+            <button type="button" class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="main-nav">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="profile-main">
+
+        <!-- PAGE INTRO -->
+        <section class="profile-intro">
+            <div class="profile-intro__eyebrow">
+                <span>04</span>
+                <span class="profile-intro__divider">|</span>
+                <span>MY PROFILE</span>
+            </div>
+
+            <div class="profile-intro__content">
+                <h1>My <em>Profile.</em></h1>
+
+                <p>
+                    Manage your account, revisit your favorite artifacts,
+                    and continue your exploration through the Grand Egyptian Museum.
+                </p>
+            </div>
+        </section>
+
+        <!-- PROFILE BANNER -->
+        <section class="profile-banner">
+
+            <div class="profile-avatar">
+                <span class="profile-avatar__symbol">☥</span>
+                <span class="profile-avatar__edit">✎</span>
+            </div>
+
+            <div class="profile-user">
+                <h2 id="profile-name">Loading...</h2>
+                <p id="profile-email">Loading...</p>
+                <span class="profile-badge">EXPLORER</span>
+            </div>
+
+            <button type="button" class="profile-edit-button" id="edit-profile-button">
+                <span>✎</span>
+                Edit Profile
+            </button>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="profile-stats">
+
+            <article class="profile-stat">
+                <span class="profile-stat__icon">♜</span>
+                <div class="profile-stat__content">
+                    <strong id="explored-count">0</strong>
+                    <span>Artifacts Explored</span>
+                </div>
+            </article>
+
+            <article class="profile-stat">
+                <span class="profile-stat__icon">♡</span>
+                <div class="profile-stat__content">
+                    <strong id="favorites-count">0</strong>
+                    <span>Favorites</span>
+                </div>
+            </article>
+
+            <article class="profile-stat">
+                <span class="profile-stat__icon">♧</span>
+                <div class="profile-stat__content">
+                    <strong id="collections-count">0</strong>
+                    <span>Collections</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="profile-favorites" id="profile-favorites">
+
+            <div class="favorites-heading">
+                <h2>My Favorites</h2>
+                <span class="favorites-heading__line"></span>
+                <a href="index.html#collection" class="favorites-view-all">
+                    View All <span>→</span>
+                </a>
+            </div>
+
+            <div class="favorites-grid" id="favorites-grid">
+
+                <article class="favorite-card">
+                    <div class="favorite-card__image">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Golden_mask_of_Tutankhamun.jpg/960px-Golden_mask_of_Tutankhamun.jpg"
+                             alt="Golden mask of Tutankhamun"
+                             loading="lazy">
+                        <button class="favorite-heart" aria-label="Favorite">
+                            ♥
+                        </button>
+                    </div>
+                    <p>Tutankhamun's Mask</p>
+                </article>
+
+                <article class="favorite-card">
+                    <div class="favorite-card__image">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ramses_II_statue.jpg/800px-Ramses_II_statue.jpg"
+                             alt="Statue of Ramses II"
+                             loading="lazy">
+                        <button class="favorite-heart" aria-label="Favorite">
+                            ♥
+                        </button>
+                    </div>
+                    <p>Ramesses II</p>
+                </article>
+
+                <article class="favorite-card">
+                    <div class="favorite-card__image">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Nefertiti_bust.jpg/800px-Nefertiti_bust.jpg"
+                             alt="Bust of Nefertiti"
+                             loading="lazy">
+                        <button class="favorite-heart" aria-label="Favorite">
+                            ♥
+                        </button>
+                    </div>
+                    <p>Nefertiti Bust</p>
+                </article>
+
+                <article class="favorite-card">
+                    <div class="favorite-card__image">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Egyptian_relief.jpg/800px-Egyptian_relief.jpg"
+                             alt="Ancient Egyptian carved relief"
+                             loading="lazy">
+                        <button class="favorite-heart" aria-label="Favorite">
+                            ♥
+                        </button>
+                    </div>
+                    <p>Daily Life Relief</p>
+                </article>
+
+            </div>
+
+            <p id="favorites-empty" class="favorites-empty" hidden>
+                You haven't added any artifacts to your favorites yet.
+                Explore the collection to discover treasures and save your favorites.
+            </p>
+
+        </section>
+
+        <!-- LOG OUT -->
+        <section class="profile-logout">
+            <button type="button" id="logout-button">Log Out</button>
+        </section>
+
+    </main>
+
+    <footer class="profile-footer">
+        <span>GEM EXPLORER · STUDENT PROJECT</span>
+        <a href="index.html">Back to Home ↗</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

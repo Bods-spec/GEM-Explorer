@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | GEM Explorer</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+    <a href="index.html" class="auth-back">← Back to GEM Explorer</a>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <!-- Branding -->
+            <div class="auth-brand">
+                <h2>Grand Egyptian Museum</h2>
+                <p>GEM Explorer</p>
+            </div>
+
+            <!-- Heading -->
+            <p class="auth-eyebrow">Your journey starts here</p>
+
+            <h1 class="auth-title">
+                Create your <span>account.</span>
+            </h1>
+
+            <p class="auth-subtitle">
+                Join GEM Explorer and save the treasures that capture your imagination.
+            </p>
+
+            <!-- Registration Form -->
+            <form id="register-form" class="auth-form">
+
+                <div class="auth-form-group">
+                    <label for="full-name">Full Name</label>
+
+                    <input type="text"
+                           id="full-name"
+                           name="full-name"
+                           placeholder="Enter your full name"
+                           required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="password">Password</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Create a password"
+                           minlength="8"
+                           required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="confirm-password">Confirm Password</label>
+
+                    <input type="password"
+                           id="confirm-password"
+                           name="confirm-password"
+                           placeholder="Confirm your password"
+                           required>
+                </div>
+
+                <!-- Feedback message -->
+                <p id="auth-message"></p>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <div class="auth-footer">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Supabase JavaScript Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Our Authentication JavaScript -->
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
