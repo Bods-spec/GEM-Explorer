@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script defer src="js/app.js"></script>
+  <link rel="stylesheet" href="/css/final-navigation.css">
+  <script defer src="/js/final-navigation.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -27,15 +29,17 @@
     <nav class="main-nav" aria-label="Main navigation" id="main-nav">
       <a href="#home" class="nav-link is-current" data-i18n="navHome">Home</a>
       <a href="#discover" class="nav-link" data-i18n="navMuseum">The Museum</a>
-      <a href="#collection" class="nav-link" data-i18n="navCollection">Collection</a>
+      <a href="/collections.html" class="nav-link" data-i18n="navCollection">Collection</a>
       <a href="#journey" class="nav-link" data-i18n="navExperience">Experience</a>
-      <a href="#visit" class="nav-link" data-i18n="navVisit">Plan a Visit</a>
-    </nav>
+      <a href="/aya/visit.html" class="nav-link" data-i18n="navVisit">Plan a Visit</a>
+
+<a href="/profile.html" class="nav-link gem-final-link" data-final-en="My Account" data-final-ar="حسابي" >My Account</a>
+</nav>
 
     <div class="header-actions">
-      <a href="ai.html" class="ai-nav-link" data-i18n="aiGuide">✦ AI Guide</a>
+      <a href="/aya/ai.html" class="ai-nav-link" data-i18n="aiGuide">✦ AI Guide</a>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic">عربي</button>
-      <a class="header-cta" href="#visit"><span data-i18n="headerExplore">Explore now</span><span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="/aya/visit.html"><span data-i18n="headerExplore">Explore now</span><span aria-hidden="true">↗</span></a>
       <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
     </div>
   </header>
@@ -56,7 +60,7 @@
         <p class="hero__description" id="hero-description">Travel through the wonders of ancient Egypt, one extraordinary story at a time.</p>
         <div class="hero__actions">
           <a href="#discover" class="btn btn--gold"><span data-i18n="heroExplore">Begin exploring</span><span aria-hidden="true">↗</span></a>
-          <a href="#collection" class="text-link"><span class="text-link__circle" aria-hidden="true">→</span><span data-i18n="heroCollection">View the collection</span></a>
+          <a href="/collections.html" class="text-link"><span class="text-link__circle" aria-hidden="true">→</span><span data-i18n="heroCollection">View the collection</span></a>
         </div>
       </div>
       <div class="hero__footer shell">
@@ -117,6 +121,7 @@
             <span class="artifact-card__subtitle" data-i18n="boatSubtitle">A journey across millennia</span>
           </button>
         </div>
+        <p class="gem-final-cta"><a class="btn btn--gold" href="/collections.html" data-final-en="Browse all artifacts" data-final-ar="تصفح كل القطع الأثرية">Browse all artifacts</a></p>
         <p class="collection__note" data-i18n="collectionFootnote">Photography: Wikimedia Commons contributors. Educational project, not affiliated with the museum.</p>
       </div>
     </section>
@@ -142,13 +147,13 @@
         <p class="eyebrow"><span>04</span><span data-i18n="visitEyebrow">YOUR ADVENTURE STARTS HERE</span></p>
         <h2 class="section-heading section-heading--light" id="visit-title"><span data-i18n="visitHeadingA">Step into</span> <em data-i18n="visitHeadingB">history.</em></h2>
         <p data-i18n="visitLead">Ready to see it for yourself? Explore the museum and check visiting information through its official website.</p>
-        <div class="visit__buttons"><a href="https://tickets.gem.eg/" target="_blank" rel="noopener noreferrer" class="btn btn--gold"><span data-i18n="visitOfficial">Official museum tickets</span><span aria-hidden="true">↗</span></a><a href="https://gem.eg/en/" target="_blank" rel="noopener noreferrer" class="btn btn--outline"><span data-i18n="visitWebsite">Official GEM website</span><span aria-hidden="true">↗</span></a></div>
+        <div class="visit__buttons"><a class="btn btn--gold" href="/aya/visit.html" data-final-en="Plan a demo visit" data-final-ar="خطط لزيارة تجريبية">Plan a demo visit</a><a href="https://tickets.gem.eg/" target="_blank" rel="noopener noreferrer" class="btn btn--gold"><span data-i18n="visitOfficial">Official museum tickets</span><span aria-hidden="true">↗</span></a><a href="https://gem.eg/en/" target="_blank" rel="noopener noreferrer" class="btn btn--outline"><span data-i18n="visitWebsite">Official GEM website</span><span aria-hidden="true">↗</span></a></div>
         <p class="visit__disclaimer" data-i18n="visitDisclaimer">GEM Explorer is an educational student project. We do not sell tickets or handle payments.</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="footer"><div class="shell footer__top"><div><div class="footer__brand">GEM<span>.</span></div><p data-i18n="footerTag">Ancient stories. A new perspective.</p></div><div class="footer__links"><a href="#home" data-i18n="navHome">Home</a><a href="#collection" data-i18n="navCollection">Collection</a><a href="#visit" data-i18n="navVisit">Plan a Visit</a><a href="https://gem.eg/en/" target="_blank" rel="noopener noreferrer" data-i18n="footerOfficial">Official Museum ↗</a></div></div><div class="shell footer__bottom"><span>© <span id="year">2026</span> GEM EXPLORER · STUDENT PROJECT</span><span data-i18n="footerDisclaimer">Independent educational prototype · Not an official museum service</span><a href="../IMAGE_CREDITS.md" target="_blank" rel="noopener" data-i18n="footerCredits">Image credits</a></div></footer>
+  <footer class="footer" id="footer"><div class="shell footer__top"><div><div class="footer__brand">GEM<span>.</span></div><p data-i18n="footerTag">Ancient stories. A new perspective.</p></div><div class="footer__links"><a href="#home" data-i18n="navHome">Home</a><a href="/collections.html" data-i18n="navCollection">Collection</a><a href="/aya/visit.html" data-i18n="navVisit">Plan a Visit</a><a href="https://gem.eg/en/" target="_blank" rel="noopener noreferrer" data-i18n="footerOfficial">Official Museum ↗</a></div></div><div class="shell footer__bottom"><span>© <span id="year">2026</span> GEM EXPLORER · STUDENT PROJECT</span><span data-i18n="footerDisclaimer">Independent educational prototype · Not an official museum service</span><a href="/IMAGE_CREDITS.md" target="_blank" rel="noopener" data-i18n="footerCredits">Image credits</a></div></footer>
 
   <dialog class="artifact-dialog" id="artifact-dialog" aria-labelledby="dialog-title">
     <button type="button" class="dialog-close" id="dialog-close" aria-label="Close details">×</button>

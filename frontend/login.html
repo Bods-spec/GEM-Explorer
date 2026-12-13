@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sign In | GEM Explorer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <a href="index.html" class="auth-back">
+        ← Back to GEM Explorer
+    </a>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- Branding -->
+            <header class="auth-brand">
+                <h2>Grand Egyptian Museum</h2>
+                <p>GEM Explorer</p>
+            </header>
+
+            <!-- Heading -->
+            <p class="auth-eyebrow">WELCOME BACK</p>
+
+            <h1 class="auth-title">
+                Welcome <span>back.</span>
+            </h1>
+
+            <p class="auth-subtitle">
+                Continue your journey through the wonders
+                of ancient Egypt.
+            </p>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+
+                <!-- Email -->
+                <div class="auth-form-group">
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <!-- Password -->
+                <div class="auth-form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password">
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Forgot Password -->
+                <div class="forgot-password-container">
+                    <a href="#" id="forgot-password">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Message -->
+                <p id="auth-message" aria-live="polite"></p>
+
+                <!-- Submit -->
+                <button type="submit" class="auth-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <!-- Register Link -->
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="register.html">Create account</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

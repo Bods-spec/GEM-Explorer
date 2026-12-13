@@ -7,3 +7,25 @@ dist/
 Thumbs.db
 .vscode/
 *.log
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.vscode/
+
+# Logs and backups
+*.log
+*.bak
+*.zip

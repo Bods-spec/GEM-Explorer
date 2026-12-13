@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration | GEM Explorer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/admin.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/admin.js"></script>
+  <link rel="stylesheet" href="/css/final-navigation.css">
+  <script defer src="/js/final-navigation.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/index.html"><img src="assets/brand-mark.svg" alt="" width="42" height="42"><span><strong>GEM<span class="gold">.</span></strong><small>EXPLORER</small></span></a><nav aria-label="Main navigation"><a href="/index.html">Home</a><a href="/collections.html">Collections</a><a href="/profile.html">My Profile</a>
+<a href="/aya/visit.html" class="nav-link gem-final-link" data-final-en="Plan a Visit" data-final-ar="خطط لزيارتك" >Plan a Visit</a><a href="/aya/ai.html" class="nav-link gem-final-link" data-final-en="AI Guide" data-final-ar="المرشد الذكي" >AI Guide</a>
+</nav></header>
+<main>
+<section class="intro"><p class="eyebrow">GEM EXPLORER / ADMINISTRATION</p><h1>Admin <em>Dashboard.</em></h1><p>Monitor the museum explorer's live data from one place.</p></section>
+<section class="status-panel" aria-live="polite"><div><span class="eyebrow">ACCESS STATUS</span><p id="status">Checking your administrator access…</p><p id="identity" class="muted"></p></div><div class="actions"><a id="login" href="/login.html" hidden>Sign in</a><button id="refresh" type="button" hidden>Refresh statistics ↻</button></div></section>
+<section id="dashboard" hidden aria-labelledby="overview"><div class="section-title"><h2 id="overview">Museum overview</h2><span class="muted" id="updated"></span></div><div class="stats">
+<article><span class="glyph" aria-hidden="true">♜</span><p>Artifacts</p><strong id="artifacts">—</strong><small>Total artifact records</small></article>
+<article><span class="glyph" aria-hidden="true">♙</span><p>Users</p><strong id="users">—</strong><small>Registered profiles</small></article>
+<article><span class="glyph" aria-hidden="true">▤</span><p>Bookings</p><strong id="bookings">—</strong><small>All demo booking records</small></article>
+<article><span class="glyph" aria-hidden="true">♡</span><p>Favorites</p><strong id="favorites">—</strong><small>Saved artifact records</small></article>
+</div><p class="footnote">Live counts from the protected administration API. Booking records are educational demonstrations, not official museum tickets.</p></section>
+</main><footer>GEM EXPLORER · STUDENT PROJECT <a href="/index.html">Back to Home ↗</a></footer>
+</body></html>
