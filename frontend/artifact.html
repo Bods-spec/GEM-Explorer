@@ -11,29 +11,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/collections.css" />
-  <script defer src="js/artifact.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/artifact.js"></script>
+<script defer src="js/artifact-favorites.js"></script>
+  <link rel="stylesheet" href="/css/final-navigation.css">
+  <script defer src="/js/final-navigation.js"></script>
 </head>
 <body class="artifact-detail-page">
   <header class="site-header is-sticky">
-    <a href="index.html" class="brand" aria-label="GEM Explorer home">
+    <a href="/index.html" class="brand" aria-label="GEM Explorer home">
       <img src="assets/brand-mark.svg" alt="" width="40" height="40" />
       <span class="brand__copy"><strong>GEM<span class="brand__dot">.</span></strong><small>EXPLORER</small></span>
     </a>
 
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
-      <a href="collections.html" class="nav-link is-current" data-i18n="navCollection">Collections</a>
-      <a href="ai.html" class="nav-link" data-i18n="aiGuide">✦ AI Guide</a>
-    </nav>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/index.html" class="nav-link" data-i18n="navHome">Home</a>
+      <a href="/collections.html" class="nav-link is-current" data-i18n="navCollection">Collections</a>
+      <a href="/aya/ai.html" class="nav-link" data-i18n="aiGuide">✦ AI Guide</a>
 
-    <div class="header-actions">
+<a href="/aya/visit.html" class="nav-link gem-final-link" data-final-en="Plan a Visit" data-final-ar="خطط لزيارتك" >Plan a Visit</a><a href="/profile.html" class="nav-link gem-final-link" data-final-en="My Account" data-final-ar="حسابي" >My Account</a>
+</nav>
+
+    <div class="header-actions"><button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">عربي</button>
     </div>
   </header>
 
   <main id="main" class="detail-main">
     <div class="shell">
-      <a href="collections.html" class="detail-back-link">
+      <a href="/collections.html" class="detail-back-link">
         <span aria-hidden="true">←</span> <span data-i18n="backToCollections">Back to Collections</span>
       </a>
 
@@ -45,7 +51,7 @@
       <div id="detail-not-found" class="enc-state enc-state--error" hidden>
         <h1 data-i18n="notFoundTitle">Artifact Not Found</h1>
         <p data-i18n="notFoundDesc">The requested artifact ID does not exist or has not been published yet.</p>
-        <a href="collections.html" class="btn btn--gold" data-i18n="browseAll">Browse All Artifacts</a>
+        <a href="/collections.html" class="btn btn--gold" data-i18n="browseAll">Browse All Artifacts</a>
       </div>
 
       <article class="detail-card" id="detail-content" hidden>
@@ -67,7 +73,11 @@
             <p id="art-desc-primary"></p>
             <p id="art-desc-secondary" class="detail-description--alt"></p>
           </div>
+<button type="button" id="add-favorite" class="btn btn--gold">
+    ♡ Add to Favorites
+</button>
 
+<p id="favorite-message" role="status"></p>
           <div class="detail-meta-box">
             <span class="detail-meta-label" data-i18n="sourceLabel">Verified Historical Source</span>
             <a id="art-source" href="#" target="_blank" rel="noopener noreferrer" class="detail-source-link">
@@ -82,7 +92,7 @@
   <footer class="footer">
     <div class="shell footer__bottom">
       <span>© 2026 GEM EXPLORER · STUDENT PROJECT</span>
-      <a href="collections.html">Collections</a>
+      <a href="/collections.html">Collections</a>
     </div>
   </footer>
 </body>

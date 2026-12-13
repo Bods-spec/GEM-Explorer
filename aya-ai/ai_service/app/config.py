@@ -55,6 +55,22 @@ class Settings:
     planner_user_per_day: int = 200
     planner_daily_limit: int = 1000
 
+    gemini_api_key: str = ""
+    gemini_embedding_model: str = "gemini-embedding-001"
+    gemini_chat_model: str = "gemini-3.1-flash-lite"
+
+    @property
+    def gemini_configured(self) -> bool:
+        return bool(self.gemini_api_key)
+
+    @property
+    def ai_provider(self) -> str:
+        return "gemini" if self.gemini_configured else "openai" if self.openai_configured else "none"
+
+    @property
+    def embedding_configured(self) -> bool:
+        return self.gemini_configured or self.openai_configured
+
     @property
     def openai_configured(self) -> bool:
         return bool(self.openai_api_key)
@@ -65,7 +81,7 @@ class Settings:
 
     @property
     def guide_configured(self) -> bool:
-        return bool(self.openai_api_key and self.openai_chat_model)
+        return bool(self.gemini_chat_model) if self.gemini_configured else bool(self.openai_api_key and self.openai_chat_model)
 
     @property
     def planner_configured(self) -> bool:
@@ -104,4 +120,7 @@ def get_settings() -> Settings:
         planner_user_per_minute=_number("PLANNER_USER_PER_MINUTE", 10, int, 1),
         planner_user_per_day=_number("PLANNER_USER_PER_DAY", 200, int, 1),
         planner_daily_limit=_number("PLANNER_DAILY_LIMIT", 1000, int, 1),
+        gemini_api_key=env("GEMINI_API_KEY", "").strip(),
+        gemini_embedding_model=env("GEMINI_EMBEDDING_MODEL", "").strip() or "gemini-embedding-001",
+        gemini_chat_model=env("GEMINI_CHAT_MODEL", "").strip() or "gemini-3.1-flash-lite",
     )

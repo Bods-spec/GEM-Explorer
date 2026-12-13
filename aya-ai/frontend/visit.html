@@ -15,9 +15,11 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/visit.css" />
   <!-- TEMPORARY GUEST MODE (local testing only; remove these two lines when the real login is connected) -->
-  <script defer src="js/guest-config.js"></script>
-  <script defer src="js/guest-auth.js"></script>
+ <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/shared-auth.js"></script>
   <script defer src="js/visit.js"></script>
+  <link rel="stylesheet" href="/css/final-navigation.css">
+  <script defer src="/js/final-navigation.js"></script>
 </head>
 <body class="page-visit">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -42,23 +44,25 @@
 
   <!-- Header: same markup and classes as index.html. Links point back to the homepage. -->
   <header class="site-header" id="site-header">
-    <a href="index.html#home" class="brand" aria-label="GEM Explorer home">
+    <a href="/index.html#home" class="brand" aria-label="GEM Explorer home">
       <img src="assets/brand-mark.svg" alt="" width="40" height="40" />
       <span class="brand__copy"><strong>GEM<span class="brand__dot">.</span></strong><small>EXPLORER</small></span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation" id="main-nav">
-      <a href="index.html#home" class="nav-link" data-i18n="navHome">Home</a>
-      <a href="index.html#discover" class="nav-link" data-i18n="navMuseum">The Museum</a>
-      <a href="index.html#collection" class="nav-link" data-i18n="navCollection">Collection</a>
-      <a href="index.html#journey" class="nav-link" data-i18n="navExperience">Experience</a>
-      <a href="visit.html" class="nav-link is-current" aria-current="page" data-i18n="navVisit">Plan a Visit</a>
-    </nav>
+      <a href="/index.html#home" class="nav-link" data-i18n="navHome">Home</a>
+      <a href="/index.html#discover" class="nav-link" data-i18n="navMuseum">The Museum</a>
+      <a href="/collections.html" class="nav-link" data-i18n="navCollection">Collection</a>
+      <a href="/index.html#journey" class="nav-link" data-i18n="navExperience">Experience</a>
+      <a href="/aya/visit.html" class="nav-link is-current" aria-current="page" data-i18n="navVisit">Plan a Visit</a>
+
+<a href="/profile.html" class="nav-link gem-final-link" data-final-en="My Account" data-final-ar="حسابي" >My Account</a>
+</nav>
 
     <div class="header-actions">
-      <a href="ai.html" class="ai-nav-link" data-i18n="aiGuide">✦ AI Guide</a>
+      <a href="/aya/ai.html" class="ai-nav-link" data-i18n="aiGuide">✦ AI Guide</a>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic">عربي</button>
-      <a class="header-cta" href="index.html#visit"><span data-i18n="headerExplore">Explore now</span><span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="/aya/visit.html"><span data-i18n="headerExplore">Explore now</span><span aria-hidden="true">↗</span></a>
       <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
     </div>
   </header>
@@ -235,6 +239,6 @@
   </main>
 
   <!-- Footer: same markup as index.html (duplicate footer in the homepage source is not copied). -->
-  <footer class="footer" id="footer"><div class="shell footer__top"><div><div class="footer__brand">GEM<span>.</span></div><p data-i18n="footerTag">Ancient stories. A new perspective.</p></div><div class="footer__links"><a href="index.html#home" data-i18n="navHome">Home</a><a href="index.html#collection" data-i18n="navCollection">Collection</a><a href="visit.html" data-i18n="navVisit">Plan a Visit</a><a href="https://gem.eg/en/" target="_blank" rel="noopener noreferrer" data-i18n="footerOfficial">Official Museum ↗</a></div></div><div class="shell footer__bottom"><span>© <span id="year">2026</span> GEM EXPLORER · STUDENT PROJECT</span><span data-i18n="footerDisclaimer">Independent educational prototype · Not an official museum service</span><a href="../IMAGE_CREDITS.md" target="_blank" rel="noopener" data-i18n="footerCredits">Image credits</a></div></footer>
+  <footer class="footer" id="footer"><div class="shell footer__top"><div><div class="footer__brand">GEM<span>.</span></div><p data-i18n="footerTag">Ancient stories. A new perspective.</p></div><div class="footer__links"><a href="/index.html#home" data-i18n="navHome">Home</a><a href="/collections.html" data-i18n="navCollection">Collection</a><a href="/aya/visit.html" data-i18n="navVisit">Plan a Visit</a><a href="https://gem.eg/en/" target="_blank" rel="noopener noreferrer" data-i18n="footerOfficial">Official Museum ↗</a></div></div><div class="shell footer__bottom"><span>© <span id="year">2026</span> GEM EXPLORER · STUDENT PROJECT</span><span data-i18n="footerDisclaimer">Independent educational prototype · Not an official museum service</span><a href="/IMAGE_CREDITS.md" target="_blank" rel="noopener" data-i18n="footerCredits">Image credits</a></div></footer>
 </body>
 </html>

@@ -1,0 +1,7 @@
+/* Final navigation: preserve the existing design system. */
+.gem-final-link[hidden]{display:none!important}
+.gem-final-link{white-space:nowrap}
+.gem-final-cta{margin:32px 0 16px}
+@media(min-width:801px){.site-header .main-nav{gap:clamp(8px,1vw,18px)}.site-header{gap:12px}.site-header .header-actions{gap:8px}.site-header .nav-link{white-space:nowrap}}
+@media(min-width:801px) and (max-width:1250px){.site-header .header-cta{display:none}.site-header .nav-link{font-size:10px}.site-header .ai-nav-link{margin-inline:0}}
+@media(max-width:800px){.site-header .main-nav{max-height:75vh;overflow-y:auto}}

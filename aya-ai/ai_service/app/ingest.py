@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .clients import OpenAIEmbedder, SupabaseRest, UpstreamError, vector_literal
+from .gemini import GeminiEmbedder
 from .config import get_settings
 
 KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent / "knowledge"
@@ -231,14 +232,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     settings = get_settings()
-    if not (settings.supabase_configured and settings.openai_configured):
-        print("Cannot apply: fill in SUPABASE_URL, SUPABASE_SECRET_KEY and OPENAI_API_KEY in ai_service/.env first.")
+    if not (settings.supabase_configured and settings.embedding_configured):
+        print("Cannot apply: fill in SUPABASE_URL, SUPABASE_SECRET_KEY and GEMINI_API_KEY or OPENAI_API_KEY in ai_service/.env first.")
         return 2
     try:
         report = run_ingest(
             ds,
             SupabaseRest(settings.supabase_url, settings.supabase_secret_key, settings.supabase_publishable_key),
-            OpenAIEmbedder(settings.openai_api_key, settings.openai_embedding_model),
+            GeminiEmbedder(settings.gemini_api_key, settings.gemini_embedding_model, task_type="RETRIEVAL_DOCUMENT")
+            if settings.gemini_configured else OpenAIEmbedder(settings.openai_api_key, settings.openai_embedding_model),
         )
     except UpstreamError as error:
         print(f"Stopped: {error}")

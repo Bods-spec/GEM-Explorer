@@ -12,21 +12,25 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/collections.css" />
   <script defer src="js/collections.js"></script>
+  <link rel="stylesheet" href="/css/final-navigation.css">
+  <script defer src="/js/final-navigation.js"></script>
 </head>
 <body class="collections-page">
   <header class="site-header is-sticky" id="site-header">
-    <a href="index.html" class="brand" aria-label="GEM Explorer home">
+    <a href="/index.html" class="brand" aria-label="GEM Explorer home">
       <img src="assets/brand-mark.svg" alt="" width="40" height="40" />
       <span class="brand__copy"><strong>GEM<span class="brand__dot">.</span></strong><small>EXPLORER</small></span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation" id="main-nav">
-      <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
-      <a href="collections.html" class="nav-link is-current" data-i18n="navCollection">Collections</a>
-      <a href="ai.html" class="nav-link" data-i18n="aiGuide">✦ AI Guide</a>
-    </nav>
+      <a href="/index.html" class="nav-link" data-i18n="navHome">Home</a>
+      <a href="/collections.html" class="nav-link is-current" data-i18n="navCollection">Collections</a>
+      <a href="/aya/ai.html" class="nav-link" data-i18n="aiGuide">✦ AI Guide</a>
 
-    <div class="header-actions">
+<a href="/aya/visit.html" class="nav-link gem-final-link" data-final-en="Plan a Visit" data-final-ar="خطط لزيارتك" >Plan a Visit</a><a href="/profile.html" class="nav-link gem-final-link" data-final-en="My Account" data-final-ar="حسابي" >My Account</a>
+</nav>
+
+    <div class="header-actions"><button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">عربي</button>
     </div>
   </header>
@@ -100,7 +104,7 @@
   <footer class="footer">
     <div class="shell footer__bottom">
       <span>© 2026 GEM EXPLORER · STUDENT PROJECT</span>
-      <a href="index.html">Back to Home</a>
+      <a href="/index.html">Back to Home</a>
     </div>
   </footer>
 </body>

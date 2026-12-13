@@ -16,12 +16,14 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="/css/final-navigation.css">
+  <script defer src="/js/final-navigation.js"></script>
 </head>
 
 <body class="profile-page">
 
     <header class="site-header" id="site-header">
-        <a href="index.html" class="brand" aria-label="GEM Explorer home">
+        <a href="/index.html" class="brand" aria-label="GEM Explorer home">
             <img src="assets/brand-mark.svg" alt="" width="40" height="40">
             <span class="brand__copy">
                 <strong>GEM<span class="brand__dot">.</span></strong>
@@ -30,17 +32,19 @@
         </a>
 
         <nav class="main-nav" aria-label="Main navigation" id="main-nav">
-            <a href="index.html#home" class="nav-link">Home</a>
-            <a href="index.html#discover" class="nav-link">The Museum</a>
-            <a href="index.html#collection" class="nav-link">Collection</a>
-            <a href="index.html#journey" class="nav-link">Experience</a>
-            <a href="index.html#visit" class="nav-link">Plan a Visit</a>
-        </nav>
+            <a href="/index.html#home" class="nav-link">Home</a>
+            <a href="/index.html#discover" class="nav-link">The Museum</a>
+            <a href="/collections.html" class="nav-link">Collection</a>
+            <a href="/index.html#journey" class="nav-link">Experience</a>
+            <a href="/aya/visit.html" class="nav-link">Plan a Visit</a>
+
+<a href="/profile.html" class="nav-link gem-final-link" data-final-en="My Account" data-final-ar="حسابي" aria-current="page">My Account</a><a href="/admin.html" class="nav-link gem-final-link" data-final-en="Admin" data-final-ar="الإدارة" id="gem-admin-link" hidden>Admin</a>
+</nav>
 
         <div class="header-actions">
-            <a href="ai.html" class="ai-nav-link">✦ AI Guide</a>
-            <a href="index.html" class="lang-toggle">عربي</a>
-            <a class="header-cta" href="index.html#collection">
+            <a href="/aya/ai.html" class="ai-nav-link">✦ AI Guide</a>
+
+            <a class="header-cta" href="/collections.html">
                 <span>Explore now</span>
                 <span aria-hidden="true">↗</span>
             </a>
@@ -132,7 +136,7 @@
             <div class="favorites-heading">
                 <h2>My Favorites</h2>
                 <span class="favorites-heading__line"></span>
-                <a href="index.html#collection" class="favorites-view-all">
+                <a href="/collections.html" class="favorites-view-all">
                     View All <span>→</span>
                 </a>
             </div>
@@ -205,7 +209,7 @@
 
     <footer class="profile-footer">
         <span>GEM EXPLORER · STUDENT PROJECT</span>
-        <a href="index.html">Back to Home ↗</a>
+        <a href="/index.html">Back to Home ↗</a>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

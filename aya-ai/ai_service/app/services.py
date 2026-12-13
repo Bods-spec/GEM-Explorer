@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import httpx
 
 from .clients import OpenAIChat, OpenAIEmbedder, SupabaseRest, TIMEOUT
+from .gemini import GeminiChat, GeminiEmbedder
 from .conversations import ConversationStore
 from .guide import GuideAgent
 from .planner import PlannerAgent
@@ -20,7 +21,7 @@ from .rag import RagSearcher
 class Services:
     settings: Settings
     supabase: SupabaseRest | None
-    embedder: OpenAIEmbedder | None
+    embedder: OpenAIEmbedder | GeminiEmbedder | None
     searcher: RagSearcher | None
     ip_limiter: object
     user_limiter: object
@@ -46,13 +47,17 @@ def build_services(settings: Settings, http_client: httpx.Client | None = None) 
         else None
     )
     embedder = (
-        OpenAIEmbedder(settings.openai_api_key, settings.openai_embedding_model, client)
+        GeminiEmbedder(settings.gemini_api_key, settings.gemini_embedding_model, client, task_type="RETRIEVAL_QUERY")
+        if settings.gemini_configured
+        else OpenAIEmbedder(settings.openai_api_key, settings.openai_embedding_model, client)
         if settings.openai_configured
         else None
     )
     searcher = RagSearcher(supabase, embedder, settings.rag_min_similarity) if supabase else None
     chat = (
-        OpenAIChat(settings.openai_api_key, settings.openai_chat_model, client)
+        GeminiChat(settings.gemini_api_key, settings.gemini_chat_model, client)
+        if settings.gemini_configured and settings.guide_configured
+        else OpenAIChat(settings.openai_api_key, settings.openai_chat_model, client)
         if settings.guide_configured
         else None
     )

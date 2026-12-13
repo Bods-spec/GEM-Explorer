@@ -7,7 +7,8 @@ const artifactsRouter = require('./routes/artifacts');
 const sectionsRouter = require('./routes/sections');
 const dbHealthRouter = require('./routes/dbHealth');
 const aiRouter = require('./routes/ai');
-
+const favoritesRouter = require('./routes/favorites');
+const adminRouter = require('./routes/admin');
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const frontend = path.resolve(__dirname, '..', 'frontend');
@@ -20,9 +21,14 @@ app.use('/api/db-health', dbHealthRouter);
 app.use('/api/sections', sectionsRouter);
 app.use('/api/artifacts', artifactsRouter);
 app.use('/api/ai', aiRouter);
+app.use('/api/favorites', favoritesRouter);
+app.use('/api/admin', adminRouter);
 app.use('/api', (req, res) => res.status(404).json({ error: 'API_ROUTE_NOT_FOUND' }));
 
 app.use(express.static(frontend));
+app.use('/aya', express.static(
+    path.resolve(__dirname, '..', 'aya-ai', 'frontend')
+));
 app.use((req, res) => res.status(404).send('Page not found'));
 app.use((err, req, res, next) => {
   console.error('Server error:', err.code || err.message);

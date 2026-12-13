@@ -62,6 +62,8 @@ def health() -> dict:
         "service": SERVICE_NAME,
         "version": SERVICE_VERSION,
         "openai_configured": settings.openai_configured,
+        "gemini_configured": settings.gemini_configured,
+        "ai_provider": settings.ai_provider,
         "supabase_configured": settings.supabase_configured,
         "guide_configured": settings.guide_configured,
         "planner_configured": settings.planner_configured,

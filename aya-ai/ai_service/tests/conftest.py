@@ -1,3 +1,14 @@
+import os
+
+os.environ.update({
+    "FRONTEND_ORIGIN": "http://localhost:5600",
+    "GEMINI_API_KEY": "",
+    "OPENAI_API_KEY": "",
+    "OPENAI_CHAT_MODEL": "",
+    "SUPABASE_URL": "",
+    "SUPABASE_SECRET_KEY": "",
+    "SUPABASE_PUBLISHABLE_KEY": "",
+})
 import pytest
 from fastapi.testclient import TestClient
 
